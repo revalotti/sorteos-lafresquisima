@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprobar un sorteo · La Fresquísima</title>
+<meta name="description" content="Comprueba cualquier sorteo de La Fresquísima: la lista, el número público de azar y el ganador.">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:BC800;src:url(assets/bc800.ttf);font-weight:800}
+@font-face{font-family:BC;src:url(assets/BarlowCondensed-SemiBold.ttf);font-weight:600}
+@font-face{font-family:'DM Sans';src:url(assets/DMSans-Regular.ttf);font-weight:400}
+@font-face{font-family:'DM Sans';src:url(assets/DMSans-SemiBold.ttf);font-weight:600}
+:root{--verde:#203e2f;--verde-o:#152a20;--crema:#f6f0dc;--blanco:#fffdf6;--ambar:#d69a24;--tinta:#1a1405;--gris:#6f6a5c;--rojo:#c8453c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--verde);color:var(--tinta);font:400 16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:BC800,'Arial Narrow',sans-serif;font-weight:800;margin:0;letter-spacing:.5px}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:12px;max-width:880px;margin:0 auto;padding:24px;color:var(--crema);text-decoration:none}
+.top img{width:56px;height:56px}
+.top b{display:block;font:800 24px/1 BC800,sans-serif}
+.top small{font-size:14px;opacity:.75}
+main{max-width:880px;margin:0 auto;padding:0 24px 48px;display:grid;gap:24px}
+.hero{color:var(--crema);padding:24px 0 8px}
+.hero h1{font-size:56px;line-height:.95}
+.hero p{font-size:18px;opacity:.85;margin:12px 0 0;max-width:620px}
+.buscar{display:flex;gap:12px;margin-top:24px}
+.buscar input{flex:1;font:600 20px 'DM Sans',sans-serif;padding:14px 18px;border-radius:14px;border:0;background:var(--blanco);color:var(--tinta);text-transform:none}
+.btn{border:0;border-radius:999px;background:var(--ambar);color:var(--tinta);padding:14px 28px;font:800 20px BC800,sans-serif;cursor:pointer}
+.card{background:var(--crema);border-radius:24px;padding:32px}
+.card h2{font-size:32px;color:var(--verde)}
+.res-cab{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.codigo{font:600 16px 'DM Sans',sans-serif;color:var(--gris)}
+.ganador{margin:24px 0;padding:24px;border-radius:18px;background:var(--verde);color:var(--crema)}
+.ganador small{display:block;font:600 16px BC,sans-serif;color:var(--ambar);letter-spacing:.5px}
+.ganador b{display:block;font:800 48px/1.1 BC800,sans-serif;word-break:break-all}
+.ganador p{margin:8px 0 0;opacity:.85}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
+.datos div{background:var(--blanco);border-radius:14px;padding:14px 16px}
+.datos small{display:block;font:600 14px BC,sans-serif;color:var(--gris);letter-spacing:.5px}
+.datos b{font-size:18px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:flex;gap:14px;background:var(--blanco);border-radius:16px;padding:16px 18px}
+.checks .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 20px BC800,sans-serif;background:#e8dfc4;color:var(--gris)}
+.checks .ok .ic{background:var(--verde);color:var(--crema)}
+.checks .no .ic{background:var(--rojo);color:#fff}
+.checks b{display:block;font-size:17px}
+.checks p{margin:2px 0 0;font-size:14px;color:var(--gris)}
+.checks code{font-size:12px;word-break:break-all;background:#efe6c8;padding:1px 6px;border-radius:6px}
+details{margin-top:20px;background:var(--blanco);border-radius:16px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600;color:var(--verde)}
+.lista{columns:3 180px;font-size:14px;margin:12px 0 0;padding-left:28px}
+.como{color:var(--crema)}
+.como h2{font-size:32px;margin-bottom:16px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pasos div{border:1px solid rgba(246,240,220,.2);border-radius:18px;padding:20px}
+.pasos b{display:block;font:800 22px BC800,sans-serif;color:var(--ambar);margin-bottom:6px}
+.pasos p{margin:0;font-size:15px;opacity:.85}
+.todos{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.todos a{display:flex;justify-content:space-between;gap:12px;background:var(--blanco);border-radius:14px;padding:14px 18px;text-decoration:none}
+.todos span{color:var(--gris);font-size:14px}
+.aviso{color:var(--crema);opacity:.8}
+.pie{text-align:center;color:var(--crema);opacity:.6;font-size:14px;padding:0 24px 32px}
+@media (max-width:640px){.hero h1{font-size:40px}.pasos{grid-template-columns:1fr}.buscar{flex-direction:column}.ganador b{font-size:36px}}
+</style>
+</head>
+<body>
+<a class="top" href="./"><img src="assets/logo.png" alt=""><span><b>SORTEOS</b><small>La Fresquísima</small></span></a>
+<main>
+  <section class="hero">
+    <h1>COMPRUEBA UN SORTEO</h1>
+    <p>Escribe el código que sale al final del vídeo. Esta página repite el sorteo delante de ti y te dice si el ganador es el que tenía que salir.</p>
+    <form class="buscar" id="form">
+      <input id="codigo" placeholder="LF-20261214-XXXXXX" autocomplete="off" spellcheck="false" aria-label="Código del sorteo">
+      <button class="btn">COMPROBAR</button>
+    </form>
+  </section>
+
+  <section class="card" id="resultado" hidden></section>
+  <p class="aviso" id="aviso" hidden></p>
+
+  <section class="como">
+    <h2>CÓMO FUNCIONA</h2>
+    <div class="pasos">
+      <div><b>1 · LISTA</b><p>Antes de sortear publicamos aquí la lista de participantes. Desde ese momento no se puede tocar.</p></div>
+      <div><b>2 · AZAR PÚBLICO</b><p>El número de la suerte no lo ponemos nosotros: es el de <a href="https://drand.love" target="_blank" rel="noopener">drand</a>, que genera una red de universidades y empresas cada 3 segundos y nadie puede saber antes.</p></div>
+      <div><b>3 · CÁLCULO</b><p>Con la lista y ese número sale siempre el mismo ganador. Esta página lo recalcula en tu navegador.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>TODOS LOS SORTEOS</h2>
+    <ul class="todos" id="todos"><li class="codigo">Cargando…</li></ul>
+  </section>
+</main>
+<footer class="pie">La Fresquísima · podcast de la Peña Cordobesista La Mesa Alta · <a href="https://www.instagram.com/lafresquisima/">@lafresquisima</a></footer>
+
+<script src="azar.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fecha = iso => new Date(iso).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+const DRAND = 'https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/';
+const REPO = 'https://github.com/revalotti/sorteos-lafresquisima';
+
+async function json(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
+
+async function comprobar(id) {
+  id = id.trim().toUpperCase();
+  $('codigo').value = id; $('aviso').hidden = true;
+  history.replaceState(null, '', '?id=' + encodeURIComponent(id));
+  let a;
+  try { a = await json('actas/' + encodeURIComponent(id) + '.json'); }
+  catch (e) { $('resultado').hidden = true; $('aviso').hidden = false; $('aviso').textContent = 'No encuentro ningún sorteo con el código ' + id + '. Revisa que esté bien escrito.'; return; }
+
+  const R = $('resultado'); R.hidden = false;
+  const chk = [
+    { id: 'c1', t: 'La lista se publicó antes de que existiera el número de azar' },
+    { id: 'c2', t: 'El número de azar es el público de drand' },
+    { id: 'c3', t: 'El ganador es el que sale del cálculo' },
+  ];
+  R.innerHTML = `
+    <div class="res-cab"><h2>${esc(a.premio)}</h2><span class="codigo">${esc(a.id)}</span></div>
+    <div class="ganador"><small>${a.ganadores.length > 1 ? 'GANADORES' : 'GANADOR'}</small><b>${a.ganadores.map(g => '@' + esc(g)).join('<br>')}</b>
+      ${a.suplentes.length ? `<p>Suplentes, por orden: ${a.suplentes.map(s => '@' + esc(s)).join(', ')}</p>` : ''}</div>
+    <div class="datos">
+      <div><small>PARTICIPANTES</small><b>${a.participantes.length}</b></div>
+      <div><small>SORTEADO</small><b>${fecha(a.fecha)}</b></div>
+      ${a.publicacion ? `<div><small>PUBLICACIÓN</small><b><a href="${esc(a.publicacion)}" target="_blank" rel="noopener">Ver en Instagram</a></b></div>` : ''}
+    </div>
+    <ul class="checks">${chk.map(c => `<li id="${c.id}"><span class="ic">…</span><div><b>${c.t}</b><p>Comprobando…</p></div></li>`).join('')}</ul>
+    <details><summary>Ver los ${a.participantes.length} participantes</summary><ol class="lista">${a.participantes.map(p => `<li>@${esc(p)}</li>`).join('')}</ol></details>
+    ${a.requisitos && a.requisitos.length ? `<details><summary>Requisitos para participar</summary><ul>${a.requisitos.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>` : ''}
+    <details><summary>Datos técnicos</summary><p class="codigo">Huella SHA-256 de la lista: <code>${a.huella}</code><br>Ronda de drand: <code>${a.azar ? a.azar.ronda : '—'}</code><br>Semilla: <code>${a.semilla}</code><br>Fórmula: ${esc(a.algoritmo)}</p>
+      <p class="codigo"><a href="actas/${esc(a.id)}.json">Acta completa (JSON)</a> · <a href="${REPO}/commits/main" target="_blank" rel="noopener">Historial de publicaciones en GitHub</a></p></details>`;
+  const pon = (cid, ok, txt) => { const li = $(cid); li.className = ok ? 'ok' : 'no'; li.querySelector('.ic').textContent = ok ? '✓' : '✗'; li.querySelector('p').innerHTML = txt; };
+
+  if (!a.azar) {
+    pon('c1', false, 'Este sorteo se hizo sin publicar la lista antes (modo sin conexión).');
+    pon('c2', false, 'No usa el número público de drand.');
+    const r = AZAR.sortear(a.participantes, a.fecha, a.semilla_publica, a.ganadores.length + a.suplentes.length);
+    pon('c3', JSON.stringify(r.elegidos) === JSON.stringify([...a.ganadores, ...a.suplentes]), 'Recalculado en tu navegador.');
+    return;
+  }
+  // 1 · lista publicada antes de la ronda
+  try {
+    const l = await json('listas/' + a.lista);
+    const huella = AZAR.sha256(AZAR.ordenar(l.participantes).join('\n'));
+    const ok = huella === a.huella && l.azar.ronda === a.azar.ronda && Date.parse(l.cerrada) < Date.parse(l.azar.hora);
+    pon('c1', ok, ok ? `Lista publicada el ${fecha(l.cerrada)}; el número de azar no existía hasta el ${fecha(l.azar.hora)}. <a href="${REPO}/commits/main/listas/${esc(a.lista)}" target="_blank" rel="noopener">Ver cuándo se publicó en GitHub</a>.` : 'La lista publicada no coincide con la del sorteo.');
+  } catch (e) { pon('c1', false, 'No se encuentra la lista publicada.'); }
+  // 2 · número público de drand
+  try {
+    const d = await json(DRAND + a.azar.ronda);
+    const ok = d.randomness === a.azar.randomness;
+    pon('c2', ok, ok ? `Ronda ${a.azar.ronda.toLocaleString('es-ES')} de drand, el ${fecha(a.azar.hora)}. <a href="${DRAND + a.azar.ronda}" target="_blank" rel="noopener">Ver el número en drand</a>.` : 'El número no coincide con el que publicó drand.');
+  } catch (e) { pon('c2', false, 'No se ha podido consultar drand ahora mismo. Prueba en un rato.'); }
+  // 3 · recalcular
+  const r = AZAR.sortearClave(a.participantes, AZAR.claveDrand(a.azar.ronda, a.azar.randomness), a.ganadores.length + a.suplentes.length, a.fecha);
+  const ok3 = r.huella === a.huella && JSON.stringify(r.elegidos) === JSON.stringify([...a.ganadores, ...a.suplentes]);
+  const p0 = r.pasos[0];
+  pon('c3', ok3, ok3 ? `Recalculado en tu navegador: sale el nº ${p0.i + 1} de ${p0.de} de la lista en orden alfabético, @${esc(p0.usuario)}.` : 'El cálculo no da los mismos ganadores.');
+}
+
+$('form').onsubmit = e => { e.preventDefault(); if ($('codigo').value.trim()) comprobar($('codigo').value); };
+json('actas/indice.json').then(l => {
+  $('todos').innerHTML = l.length ? l.map(x => `<li><a href="?id=${encodeURIComponent(x.id)}"><b>${esc(x.premio)}</b><span>${new Date(x.fecha).toLocaleDateString('es-ES')} · ${x.participantes} participantes</span></a></li>`).join('') : '<li class="codigo">Todavía no hay sorteos publicados.</li>';
+  document.querySelectorAll('.todos a').forEach(a => a.onclick = e => { e.preventDefault(); comprobar(new URL(a.href).searchParams.get('id')); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}).catch(() => { $('todos').innerHTML = '<li class="codigo">Todavía no hay sorteos publicados.</li>'; });
+const q = new URLSearchParams(location.search).get('id'); if (q) comprobar(q);
+</script>
+</body>
+</html>
