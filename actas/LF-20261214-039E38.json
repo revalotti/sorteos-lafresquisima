@@ -1,0 +1,136 @@
+{
+ "tipo": "acta-sorteo",
+ "version": 3,
+ "id": "LF-20261214-039E38",
+ "app": "Sorteador · La Fresquísima",
+ "premio": "Bufanda de la Peña",
+ "cuenta": "lafresquisima",
+ "publicacion": "https://www.instagram.com/p/Dgx9ooihTfW/",
+ "origen": "pegado",
+ "requisitos": [
+  "Comentar los 5 jugadores correctos",
+  "Seguir a @lafresquisima",
+  "Una participación por persona",
+  "Comentarios válidos hasta el inicio del Córdoba–Castellón (13/12, 18:30)",
+  "Sin cuentas del organizador"
+ ],
+ "reglas": {
+  "respuestas_publicadas_tras_el_sorteo": [
+   "José Antonio Reyes / Reyes",
+   "Javi Galán / Galán",
+   "Bebé",
+   "Borja García / Borja",
+   "Federico Piovaccari / Piovaccari / Piovacari / Piovacarri / Piovaccarri"
+  ],
+  "aciertos_necesarios": 5,
+  "seguir_cuenta": true,
+  "cuentas_excluidas": [
+   "lafresquisima",
+   "lamesaalta_"
+  ],
+  "cierre": "el inicio del Córdoba–Castellón (13/12, 18:30)"
+ },
+ "embudo": [
+  {
+   "txt": "Comentarios",
+   "n": 6
+  },
+  {
+   "txt": "Personas distintas",
+   "n": 6
+  },
+  {
+   "txt": "Aciertan los 5",
+   "n": 6
+  },
+  {
+   "txt": "Siguen a @lafresquisima",
+   "n": 6
+  },
+  {
+   "txt": "EN EL SORTEO",
+   "n": 6
+  }
+ ],
+ "fecha": "2026-12-14T12:24:36Z",
+ "semilla_publica": "",
+ "azar": {
+  "fuente": "drand quicknet",
+  "ronda": 34815904,
+  "randomness": "a76bb3d93c04ae836220b83226c4e578e8bd2e5a3a12b847e77b73882fe04621",
+  "firma": "a0ede0540c9fe776f3beb6cd5f817c7e865f1d1c30f71ca9aa346d30bca8b11c929571bad9bbbeae53e9695508b11db3",
+  "hora": "2026-12-14T12:24:36Z",
+  "url": "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34815904"
+ },
+ "lista": "ccfc41d7ce5bdafc-34815904.json",
+ "participantes": [
+  "carlosmesafdz",
+  "jjagredano",
+  "juanrasantiago10",
+  "juanturco7",
+  "museoblanquiverde",
+  "nachocabreera"
+ ],
+ "huella": "ccfc41d7ce5bdafce8b35f5ebd1e9eeb90db4a63b5b303d048cafb9bfed7e8bd",
+ "semilla": "039e38a5293a9295cfeb7d393c6a1ca9928c697346f0c814232f6dc2268b6b3a",
+ "ganadores": [
+  "museoblanquiverde"
+ ],
+ "suplentes": [
+  "jjagredano",
+  "juanturco7"
+ ],
+ "calculo": [
+  {
+   "k": 0,
+   "hash": "bb461f9397a42ea27e461cf84a5619e4cd1fc454d084a62757090958d4f23662",
+   "aleatorio": 0.7315387473423844,
+   "posicion": 5,
+   "de": 6,
+   "usuario": "museoblanquiverde"
+  },
+  {
+   "k": 1,
+   "hash": "46bfd6edbf8970e0081328c5259e9c591085638f81b2f7fd8a1827fcb098aed8",
+   "aleatorio": 0.27636473945998374,
+   "posicion": 2,
+   "de": 5,
+   "usuario": "jjagredano"
+  },
+  {
+   "k": 2,
+   "hash": "a78e1b1c3589733dd74ebfa332180091b903359d604277b87ae152328325c772",
+   "aleatorio": 0.6545121139402335,
+   "posicion": 3,
+   "de": 4,
+   "usuario": "juanturco7"
+  }
+ ],
+ "registro": [
+  {
+   "t": "2026-12-14T12:23:51.540Z",
+   "txt": "Datos cargados: 6 comentarios (comentarios pegados de Instagram)"
+  },
+  {
+   "t": "2026-12-14T12:23:52.769877Z",
+   "txt": "Lista cerrada y publicada: 6 participantes · huella ccfc41d7ce5bdafc…"
+  },
+  {
+   "t": "2026-12-14T12:24:36Z",
+   "txt": "Número público de drand (ronda 34815904): a76bb3d93c04ae83… · sorteo LF-20261214-039E38"
+  },
+  {
+   "t": "2026-12-14T12:24:36Z",
+   "txt": "Ganador: nº 5 de 6 → @museoblanquiverde"
+  },
+  {
+   "t": "2026-12-14T12:24:36Z",
+   "txt": "Suplente 1: nº 2 de 5 → @jjagredano"
+  },
+  {
+   "t": "2026-12-14T12:24:36Z",
+   "txt": "Suplente 2: nº 3 de 4 → @juanturco7"
+  }
+ ],
+ "algoritmo": "huella = SHA-256(participantes ordenados, uno por línea) · semilla = SHA-256(huella + \"|\" + clave), con clave = \"drand-quicknet:<ronda>:<randomness>\" (número público de drand, quicknet) o, sin internet, \"<fecha>|<texto público>\" · elección k: SHA-256(semilla + \":\" + k), sus 13 primeras cifras hex / 16^13 × participantes que quedan = posición en la lista ordenada; el elegido sale de la lista y se repite."
+}
