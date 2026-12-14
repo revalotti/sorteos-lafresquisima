@@ -1,0 +1,29 @@
+{
+ "tipo": "lista-cerrada",
+ "huella": "ccfc41d7ce5bdafce8b35f5ebd1e9eeb90db4a63b5b303d048cafb9bfed7e8bd",
+ "participantes": [
+  "carlosmesafdz",
+  "jjagredano",
+  "juanrasantiago10",
+  "juanturco7",
+  "museoblanquiverde",
+  "nachocabreera"
+ ],
+ "premio": "Bufanda de la Peña",
+ "cuenta": "lafresquisima",
+ "publicacion": "https://www.instagram.com/p/Dgx9ooihTfW/",
+ "requisitos": [
+  "Comentar los 5 jugadores correctos",
+  "Seguir a @lafresquisima",
+  "Una participación por persona",
+  "Comentarios válidos hasta el inicio del Córdoba–Castellón (13/12, 18:30)",
+  "Sin cuentas del organizador"
+ ],
+ "cerrada": "2026-12-14T12:23:52.769877Z",
+ "azar": {
+  "fuente": "drand quicknet",
+  "ronda": 34815904,
+  "hora": "2026-12-14T12:24:36Z",
+  "url": "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34815904"
+ }
+}
